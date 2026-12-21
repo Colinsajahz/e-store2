@@ -3,6 +3,7 @@ import "./globals.css";
 
 import Header from "../components/header/Header";
 import Footer from "../components/layout/Footer";
+import Providers from "./providers";
 
 export const metadata: Metadata = {
   title: "SWOO Tech Mart",
@@ -19,7 +20,11 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-screen bg-gray-300 text-gray-900 antialiased">
         <Header />
-        <main>{children}</main>
+        <main>
+          <Providers>
+          {children}
+          </Providers>
+          </main>
         <Footer />
       </body>
     </html>
