@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "../components/header/Header";
 import Footer from "../components/layout/Footer";
 import Providers from "./providers";
+import QueryProvider from "@/providers/QueryProvider";
 
 export const metadata: Metadata = {
   title: "SWOO Tech Mart",
@@ -22,7 +23,9 @@ export default function RootLayout({
         <Header />
         <main>
           <Providers>
+            <QueryProvider>
           {children}
+            </QueryProvider>
           </Providers>
           </main>
         <Footer />

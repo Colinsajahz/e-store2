@@ -63,7 +63,9 @@ next-env.d.ts
 
 
 # media photos
-/public/images
+/public/
+# /public/images
 /app/api
 /components/auth
 
+# /public
