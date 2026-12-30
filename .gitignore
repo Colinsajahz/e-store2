@@ -56,14 +56,16 @@ next-env.d.ts
 
 
 
-/api
+# /api
 
 # data
 # /data
 
 
 # media photos
-/public/images
-/app/api
-/components/auth
+/public/
+# /public/images
+# /app/api
+# /components/auth
 
+# /public

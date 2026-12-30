@@ -1,0 +1,24 @@
+"use client";
+
+import { useProducts } from "@/hooks/useProducts";
+
+export default function ProductsPage() {
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+  } = useProducts();
+
+  if (isLoading) return <p>Loading products...</p>;
+
+  if (isError) return <p>{error.message}</p>;
+
+  return (
+    <div>
+      {data?.data?.map((product: any) => (
+        <p key={product.id}>{product.name}</p>
+      ))}
+    </div>
+  );
+}
