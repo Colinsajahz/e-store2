@@ -15,14 +15,15 @@ import {
   removeAuthToken,
 } from "@/app/api/axios";
 
+import { ApiError } from "@/lib/api-error";
+
 import type {
   LoginPayload,
   RegisterPayload,
   AuthResponse,
 } from "@/types/auth.types";
 
-import { ApiError } from "@/lib/api-error";
-
+// Extract authentication token from API response.
 const extractToken = (
   response: AuthResponse
 ): string | null => {
@@ -37,7 +38,11 @@ const extractToken = (
 
 // LOGIN
 export const useLogin = () => {
-  return useMutation<AuthResponse, ApiError, LoginPayload>({
+  return useMutation<
+    AuthResponse,
+    ApiError,
+    LoginPayload
+  >({
     mutationFn: async (payload) => {
       const response = await loginUser(payload);
 
@@ -45,7 +50,7 @@ export const useLogin = () => {
 
       if (!token) {
         throw new ApiError(
-          "The API did not return an authentication token.",
+          "Authentication token was not returned by the API.",
           500
         );
       }
@@ -58,6 +63,11 @@ export const useLogin = () => {
 
       if (token) {
         setAuthToken(token);
+
+        // Update authentication context.
+        window.dispatchEvent(
+          new Event("auth:login")
+        );
       }
     },
   });
@@ -65,7 +75,11 @@ export const useLogin = () => {
 
 // REGISTER
 export const useRegister = () => {
-  return useMutation<AuthResponse, ApiError, RegisterPayload>({
+  return useMutation<
+    AuthResponse,
+    ApiError,
+    RegisterPayload
+  >({
     mutationFn: registerUser,
   });
 };
@@ -77,8 +91,10 @@ export const useLogout = () => {
   return () => {
     removeAuthToken();
 
+    // Clear cached user information.
     queryClient.clear();
 
+    // Update authentication context.
     window.dispatchEvent(
       new Event("auth:logout")
     );

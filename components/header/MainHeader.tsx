@@ -6,6 +6,7 @@ import HeaderActions from "./HeaderActions";
 import Image from "next/image";
 import MainNavigation from "./MainNavigation";
 
+
 export default function MainHeader() {
   return (
     <div className="border-b border-gray-100 bg-white">

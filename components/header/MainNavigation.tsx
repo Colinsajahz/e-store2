@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LogoutButton from "@/components/auth/LogoutButton";
 
 const navigationLinks = [
   { label: "Home", href: "/" },
@@ -22,7 +23,9 @@ export default function MainNavigation() {
             {link.label}
           </Link>
         ))}
+      
       </div>
+      
     </nav>
   );
 }

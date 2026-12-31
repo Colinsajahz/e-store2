@@ -1,4 +1,3 @@
-
 // "use client";
 
 // import Link from "next/link";
@@ -290,26 +289,32 @@
 //   );
 // }
 
-
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams, } from "next/navigation";
 import { useState } from "react";
 
 import { useLogin } from "@/hooks/useAuth";
 
 export default function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const redirect = searchParams.get("redirect");
+
+  const safeRedirect =
+  redirect?.startsWith("/") &&
+  !redirect.startsWith("//")
+    ? redirect
+    : "/account";
 
   const loginMutation = useLogin();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (
-    e: React.FormEvent<HTMLFormElement>
-  ) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     loginMutation.mutate(
@@ -319,20 +324,18 @@ export default function LoginForm() {
       },
       {
         onSuccess: () => {
-          router.push("/account");
+          router.replace(safeRedirect);
+
           router.refresh();
         },
-      }
+      },
     );
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-
       <div>
-        <label className="mb-2 block text-sm font-medium">
-          Email Address
-        </label>
+        <label className="mb-2 block text-sm font-medium">Email Address</label>
 
         <input
           type="email"
@@ -345,9 +348,7 @@ export default function LoginForm() {
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium">
-          Password
-        </label>
+        <label className="mb-2 block text-sm font-medium">Password</label>
 
         <input
           type="password"
@@ -360,9 +361,7 @@ export default function LoginForm() {
       </div>
 
       {loginMutation.isError && (
-        <p className="text-sm text-red-500">
-          {loginMutation.error.message}
-        </p>
+        <p className="text-sm text-red-500">{loginMutation.error.message}</p>
       )}
 
       <button
@@ -370,21 +369,15 @@ export default function LoginForm() {
         disabled={loginMutation.isPending}
         className="w-full rounded-md bg-green-600 px-4 py-3 font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {loginMutation.isPending
-          ? "Logging in..."
-          : "Login"}
+        {loginMutation.isPending ? "Logging in..." : "Login"}
       </button>
 
       <p className="text-center text-sm text-gray-500">
         Don't have an account?{" "}
-        <Link
-          href="/register"
-          className="font-semibold text-green-600"
-        >
+        <Link href="/register" className="font-semibold text-green-600">
           Register
         </Link>
       </p>
-
     </form>
   );
 }

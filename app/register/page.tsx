@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import RegisterForm from "../../components/auth/RegisterForm";
+import PublicOnlyRoute from "@/components/auth/PublicOnlyRoute";
 
 type AuthPageShellProps = {
   title: string;
@@ -18,6 +19,8 @@ export default function AuthPageShell({
   children,
 }: AuthPageShellProps) {
   return (
+    <PublicOnlyRoute>
+
     <div className="w-full bg-white">
       {/* Breadcrumb */}
       <div className="border-b border-gray-100">
@@ -85,5 +88,6 @@ export default function AuthPageShell({
 
       </section>
     </div>
+    </PublicOnlyRoute>
   );
 }
