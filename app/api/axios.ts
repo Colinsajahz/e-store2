@@ -1,5 +1,5 @@
 
-import axios, {
+import axios, { type
   AxiosError,
   InternalAxiosRequestConfig,
 } from "axios";
@@ -20,7 +20,9 @@ const api = axios.create({
 
 // Get authentication token safely
 export const getAuthToken = (): string | null => {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined") {
+    return null;
+  }
   return localStorage.getItem("token");
 };
 
@@ -55,15 +57,26 @@ api.interceptors.request.use(
 // Response interceptor
 api.interceptors.response.use(
   (response) => response,
+
   (error: AxiosError) => {
+    const status = error.response?.status;
+
+    const requestUrl = error.config?.url || "";
+
+    const isAuthRequest =
+      requestUrl.includes("/auth/login") ||
+      requestUrl.includes("/auth/register");
+
     if (
-      error.response?.status === 401 &&
+      status === 401 &&
+      !isAuthRequest &&
       typeof window !== "undefined"
     ) {
       removeAuthToken();
 
-      // Notify the application that authentication expired.
-      window.dispatchEvent(new Event("auth:unauthorized"));
+      window.dispatchEvent(
+        new Event("auth:unauthorized")
+      );
     }
 
     return Promise.reject(error);

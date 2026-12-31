@@ -4,6 +4,7 @@ import {
   ShoppingCart,
   UserRound,
 } from "lucide-react";
+import LogoutButton from "../auth/LogoutButton";
 
 const actions = [
   {
@@ -39,6 +40,9 @@ export default function HeaderActions() {
           </span>
         </Link>
       ))}
+      <div className="mt-auto border-t border-gray-200 pt-4">
+  <LogoutButton />
+</div>
     </div>
   );
 }

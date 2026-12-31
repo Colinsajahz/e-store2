@@ -1,9 +1,11 @@
 
 import Image from "next/image";
 import LoginForm from "../../components/auth/LoginForm";
+import PublicOnlyRoute from "@/components/auth/PublicOnlyRoute";
 
 export default function LoginPage() {
   return (
+        <PublicOnlyRoute>
     <main className="min-h-screen bg-white px-4 py-12 grid grid-cols-2">
       <div className="relative w-full max-w-[450px]">
                   <Image
@@ -26,10 +28,11 @@ export default function LoginPage() {
             Sign in to your account to continue shopping.
           </p>
         </div>
-
         <LoginForm />
+
 
       </div>
     </main>
+        </PublicOnlyRoute>
   );
 }

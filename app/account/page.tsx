@@ -1,4 +1,6 @@
+import LogoutButton from "@/components/auth/LogoutButton";
 import Link from "next/link";
+
 
 export default function AccountPage() {
   return (
@@ -21,6 +23,10 @@ export default function AccountPage() {
       >
         Continue Shopping
       </Link>
+
+
+
+      <LogoutButton/>
     </main>
   );
 }
