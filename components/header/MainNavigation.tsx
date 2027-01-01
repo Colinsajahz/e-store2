@@ -1,31 +1,146 @@
-import Link from "next/link";
-import LogoutButton from "@/components/auth/LogoutButton";
 
-const navigationLinks = [
-  { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop" },
-  // { label: "Smartphones", href: "/smartphones" },
-  // { label: "Laptops", href: "/laptops" },
-  { label: "Accessories", href: "/accessories" },
-  { label: "Deals", href: "/deals" },
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import {
+  ChevronDown,
+  Menu,
+  X,
+} from "lucide-react";
+
+const menuItems = [
+  { name: "Home", href: "/" },
+  { name: "Images", href: "/images" },
+  { name: "Products", href: "/products" },
+  { name: "Contact", href: "/contact" },
+];
+
+const categories = [
+  { name: "Cell Phones", href: "/cell-phones" },
+  { name: "Laptops & Computers", href: "/computers" },
+  { name: "Tablets", href: "/tablets" },
+  { name: "Audio & Headphones", href: "/audio" },
+  { name: "Cameras & Photography", href: "/cameras" },
+  { name: "Gaming", href: "/gaming" },
+  { name: "Smart Watches", href: "/smart-watches" },
+  { name: "TV & Home Theatre", href: "/televisions" },
+  { name: "Printers", href: "/printers" },
+  { name: "Speakers", href: "/speakers" },
 ];
 
 export default function MainNavigation() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [categoryOpen, setCategoryOpen] = useState(false);
+
   return (
-    <nav className="hidden text-black lg:block">
-      <div className="mx-auto flex max-w-[1440px] items-center gap-8 px-8">
-        {navigationLinks.map((link) => (
-          <Link
-            key={link.label}
-            href={link.href}
-            className="py-3 text-sm font-medium transition hover:text-green-400"
+    <nav className="relative z-40 border-t border-gray-100 bg-white">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5">
+
+        {/* Desktop Navigation */}
+        <div className="hidden items-center gap-9 lg:flex">
+          {menuItems.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className="py-5 text-sm font-semibold text-gray-700 transition hover:text-green-600"
+            >
+              {item.name}
+            </Link>
+          ))}
+
+          {/* Categories Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setCategoryOpen(true)}
+            onMouseLeave={() => setCategoryOpen(false)}
           >
-            {link.label}
-          </Link>
-        ))}
-      
+            <button
+              onClick={() => setCategoryOpen(!categoryOpen)}
+              className="flex items-center gap-1 py-5 text-sm font-semibold text-gray-700 hover:text-green-600"
+              aria-expanded={categoryOpen}
+            >
+              Categories
+              <ChevronDown size={16} />
+            </button>
+
+            {categoryOpen && (
+              <div className="absolute left-0 top-full w-64 rounded-md border border-gray-100 bg-white py-2 shadow-xl">
+                {categories.map((category) => (
+                  <Link
+                    key={category.href}
+                    href={category.href}
+                    onClick={() => setCategoryOpen(false)}
+                    className="block px-5 py-3 text-sm text-gray-600 transition hover:bg-green-50 hover:text-green-600"
+                  >
+                    {category.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="flex items-center gap-2 py-4 text-gray-700 lg:hidden"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          <span className="text-sm font-semibold">
+            {/* Menu */}
+          </span>
+        </button>
+
       </div>
-      
+
+      {/* Mobile Navigation */}
+      {mobileOpen && (
+        <div className="border-t border-gray-100 bg-white px-5 py-4 lg:hidden">
+
+          {menuItems.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              className="block border-b border-gray-100 py-3 text-sm font-medium text-gray-700 hover:text-green-600"
+            >
+              {item.name}
+            </Link>
+          ))}
+
+          <button
+            onClick={() => setCategoryOpen(!categoryOpen)}
+            className="flex w-full items-center justify-between py-3 text-sm font-semibold text-gray-700"
+          >
+            Categories
+            <ChevronDown
+              size={18}
+              className={categoryOpen ? "rotate-180" : ""}
+            />
+          </button>
+
+          {categoryOpen && (
+            <div className="border-l-2 border-green-500 pl-4">
+              {categories.map((category) => (
+                <Link
+                  key={category.href}
+                  href={category.href}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setCategoryOpen(false);
+                  }}
+                  className="block py-2 text-sm text-gray-500 hover:text-green-600"
+                >
+                  {category.name}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </nav>
   );
 }

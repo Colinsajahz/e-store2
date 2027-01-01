@@ -15,7 +15,8 @@ export default function MainHeader() {
           aria-label="Open categories"
           className="text-gray-700 lg:hidden"
         >
-          <Menu size={25} />
+          {/* <Menu size={25} /> */}
+        <MainNavigation />
         </button>
 
         <Link
@@ -32,7 +33,6 @@ export default function MainHeader() {
 
         <div className="hidden flex-1 md:block">
           {/* <SearchBar /> */}
-          <MainNavigation />
         </div>
 
         <HeaderActions />
