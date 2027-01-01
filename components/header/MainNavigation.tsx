@@ -34,11 +34,11 @@ export default function MainNavigation() {
   const [categoryOpen, setCategoryOpen] = useState(false);
 
   return (
-    <nav className="relative z-40 border-t border-gray-100 bg-white">
+    <nav className="relative left-0 right-0 top-0 z-0 border-t border-gray-100 bg-white/80 ">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5">
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-9 lg:flex">
+        <div className="hidden items-center gap-9 lg:flex ">
           {menuItems.map((item) => (
             <Link
               key={item.name}
@@ -51,7 +51,7 @@ export default function MainNavigation() {
 
           {/* Categories Dropdown */}
           <div
-            className="relative"
+            className="absolute"
             onMouseEnter={() => setCategoryOpen(true)}
             onMouseLeave={() => setCategoryOpen(false)}
           >
@@ -88,17 +88,18 @@ export default function MainNavigation() {
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          <span className="text-sm font-semibold">
-            {/* Menu */}
-          </span>
+          {mobileOpen ? <X size={24} /> : <Menu size={28} />}
+          {/* <span className="text-sm font-semibold">
+            Menu
+          </span> */}
         </button>
 
       </div>
 
       {/* Mobile Navigation */}
       {mobileOpen && (
-        <div className="border-t border-gray-100 bg-white px-5 py-4 lg:hidden">
+        <div className="border-t border-gray-100 bg-blue
+         px-5 py-4 lg:hidden">
 
           {menuItems.map((item) => (
             <Link
